@@ -9,45 +9,23 @@ const Jobs = () => {
   const [locationInput, setLocationInput] = useState('')
   const [apiStatus, setApiStatus] = useState('INITIAL')
 
-  const API_STATUS = {
-    initial: 'INITIAL',
-    success: 'SUCCESS',
-    failure: 'FAILURE',
-    loading: 'LOADING',
-  }
-
   useEffect(() => {
-  const getJobs = async () => {
-    setApiStatus(API_STATUS.loading)
-    const url = 'https://remotive.com/api/remote-jobs'
-    const response = await fetch(url)
+    const getJobs = async () => {
+      setApiStatus('LOADING')
+      const url = 'https://remotive.com/api/remote-jobs'
+      const response = await fetch(url)
 
-    if (response.ok) {
-      const data = await response.json()
-      setJobs(data.jobs)
-      setApiStatus(API_STATUS.success)
-    } else {
-      setApiStatus(API_STATUS.failure)
+      if (response.ok) {
+        const data = await response.json()
+        setJobs(data.jobs)
+        setApiStatus('SUCCESS')
+      } else {
+        setApiStatus('FAILURE')
+      }
     }
-  }
 
-  getJobs()
-}, [])
-
-
-  const getJobs = async () => {
-    setApiStatus(API_STATUS.loading)
-    const url = 'https://remotive.com/api/remote-jobs'
-    const response = await fetch(url)
-
-    if (response.ok) {
-      const data = await response.json()
-      setJobs(data.jobs)
-      setApiStatus(API_STATUS.success)
-    } else {
-      setApiStatus(API_STATUS.failure)
-    }
-  }
+    getJobs()
+  }, [])
 
   const filteredJobs = jobs.filter(eachJob => {
     const titleMatch = eachJob.title
@@ -60,41 +38,33 @@ const Jobs = () => {
     return titleMatch && locationMatch
   })
 
-  const renderLoadingView = () => (
-    <p style={{textAlign: 'center', marginTop: '40px'}}>Loading jobs...</p>
-  )
-
-  const renderFailureView = () => (
-    <p style={{textAlign: 'center', marginTop: '40px'}}>
-      Failed to load jobs.
-    </p>
-  )
-
-  const renderJobsList = () => (
-    <ul className="jobs-list">
-      {filteredJobs.map(job => (
-        <li key={job.id} className="job-card">
-          <Link to={`/jobs/${job.id}`}>
-            <h3>{job.title}</h3>
-          </Link>
-          <p>{job.company_name}</p>
-          <p>{job.candidate_required_location}</p>
-        </li>
-      ))}
-    </ul>
-  )
-
   const renderJobs = () => {
-    switch (apiStatus) {
-      case API_STATUS.loading:
-        return renderLoadingView()
-      case API_STATUS.success:
-        return renderJobsList()
-      case API_STATUS.failure:
-        return renderFailureView()
-      default:
-        return null
+    if (apiStatus === 'LOADING') {
+      return (
+        <p style={{textAlign: 'center', marginTop: '40px'}}>Loading jobs...</p>
+      )
     }
+    if (apiStatus === 'FAILURE') {
+      return (
+        <p style={{textAlign: 'center', marginTop: '40px'}}>
+          Failed to load jobs.
+        </p>
+      )
+    }
+
+    return (
+      <ul className="jobs-list">
+        {filteredJobs.map(job => (
+          <li key={job.id} className="job-card">
+            <Link to={`/jobs/${job.id}`}>
+              <h3>{job.title}</h3>
+            </Link>
+            <p>{job.company_name}</p>
+            <p>{job.candidate_required_location}</p>
+          </li>
+        ))}
+      </ul>
+    )
   }
 
   return (

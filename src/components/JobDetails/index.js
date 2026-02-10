@@ -8,62 +8,47 @@ const JobDetails = () => {
   const [jobDetails, setJobDetails] = useState(null)
   const [apiStatus, setApiStatus] = useState('INITIAL')
 
-  const API_STATUS = {
-    initial: 'INITIAL',
-    success: 'SUCCESS',
-    failure: 'FAILURE',
-    loading: 'LOADING',
-  }
-
   useEffect(() => {
-  const getJobDetails = async () => {
-    setApiStatus(API_STATUS.loading)
+    const getJobDetails = async () => {
+      setApiStatus('LOADING')
 
-    const url = 'https://remotive.com/api/remote-jobs'
-    const response = await fetch(url)
+      const url = 'https://remotive.com/api/remote-jobs'
+      const response = await fetch(url)
 
-    if (response.ok) {
-      const data = await response.json()
-      const selectedJob = data.jobs.find(job => job.id.toString() === id)
-      setJobDetails(selectedJob)
-      setApiStatus(API_STATUS.success)
-    } else {
-      setApiStatus(API_STATUS.failure)
+      if (response.ok) {
+        const data = await response.json()
+        const selectedJob = data.jobs.find(job => job.id.toString() === id)
+        setJobDetails(selectedJob)
+        setApiStatus('SUCCESS')
+      } else {
+        setApiStatus('FAILURE')
+      }
     }
-  }
 
-  getJobDetails()
-}, [id])
+    getJobDetails()
+  }, [id])
 
-  const getJobDetails = async () => {
-    setApiStatus(API_STATUS.loading)
-
-    const url = 'https://remotive.com/api/remote-jobs'
-    const response = await fetch(url)
-
-    if (response.ok) {
-      const data = await response.json()
-      const selectedJob = data.jobs.find(job => job.id.toString() === id)
-      setJobDetails(selectedJob)
-      setApiStatus(API_STATUS.success)
-    } else {
-      setApiStatus(API_STATUS.failure)
+  const renderContent = () => {
+    if (apiStatus === 'LOADING') {
+      return (
+        <p style={{textAlign: 'center', marginTop: '40px'}}>
+          Loading job details...
+        </p>
+      )
     }
-  }
 
-  const renderLoadingView = () => (
-    <p style={{textAlign: 'center', marginTop: '40px'}}>
-      Loading job details...
-    </p>
-  )
+    if (apiStatus === 'FAILURE') {
+      return (
+        <p style={{textAlign: 'center', marginTop: '40px'}}>
+          Unable to fetch job details.
+        </p>
+      )
+    }
 
-  const renderFailureView = () => (
-    <p style={{textAlign: 'center', marginTop: '40px'}}>
-      Unable to fetch job details.
-    </p>
-  )
+    if (jobDetails === null) {
+      return null
+    }
 
-  const renderSuccessView = () => {
     const onClickSaveJob = () => {
       const storedJobs = localStorage.getItem('saved_jobs')
       const parsedJobs = storedJobs ? JSON.parse(storedJobs) : []
@@ -88,12 +73,14 @@ const JobDetails = () => {
           </p>
 
           <div className="job-actions">
-            <button className="save-btn" onClick={onClickSaveJob}>
+            <button type="button" className="save-btn" onClick={onClickSaveJob}>
               Save / Unsave Job
             </button>
 
             <Link to={`/jobs/${jobDetails.id}/apply`}>
-              <button className="apply-btn">Apply Job</button>
+              <button type="button" className="apply-btn">
+                Apply Job
+              </button>
             </Link>
           </div>
 
@@ -106,23 +93,10 @@ const JobDetails = () => {
     )
   }
 
-  const renderJobDetails = () => {
-    switch (apiStatus) {
-      case API_STATUS.loading:
-        return renderLoadingView()
-      case API_STATUS.success:
-        return renderSuccessView()
-      case API_STATUS.failure:
-        return renderFailureView()
-      default:
-        return null
-    }
-  }
-
   return (
     <>
       <Header />
-      {renderJobDetails()}
+      {renderContent()}
     </>
   )
 }
