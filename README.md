@@ -91,4 +91,4 @@ Professional UI structuring for real-world applications
 Built as part of a Job Board assignment.
 Job data powered by a public jobs API.
 
-Made with ❤️ using React
+Made with ❤️ using React By Venkata Ramu Gollapalli
