@@ -1,0 +1,63 @@
+.home-hero {
+  min-height: calc(100vh - 70px);
+  background: radial-gradient(circle at top left, #1e293b, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: 'HireWave';
+  position: absolute;
+  font-size: 180px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.04);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.home-overlay {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 720px;
+  color: #e5e7eb;
+  z-index: 1;
+}
+
+.home-brand {
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, #a5b4fc, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-tagline {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.home-subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #cbd5f5;
+  margin-bottom: 28px;
+}
+
+.home-cta {
+  font-size: 15px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366f1, #38bdf8);
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.4);
+}

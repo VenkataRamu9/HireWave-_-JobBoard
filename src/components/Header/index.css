@@ -1,0 +1,42 @@
+.header {
+  padding: 16px 28px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin-right: auto;
+  color: #e0e7ff;
+}
+
+.nav-link,
+.logout-link {
+  color: #e0e7ff;
+  font-weight: 600;
+  opacity: 0.9;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.logout-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  text-decoration: underline;
+}
+
+.nav-link.active {
+  text-decoration: underline;
+  opacity: 1;
+}
