@@ -1,70 +1,94 @@
-# Getting Started with Create React App
+# HireWave – Mass Hiring Job Board
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+HireWave is a frontend Job Board web application built with React.  
+It enables users to log in, browse job opportunities, search and filter jobs, view detailed job descriptions, save jobs, and apply for positions.
 
-## Available Scripts
+This project was developed as part of a Mass Hiring Job Board assignment and focuses on frontend architecture, routing, authentication flow, API integration, and UI/UX polish.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- User Authentication (Login & Logout)
+- Protected Routes (JWT-based access control)
+- Home Page with branding
+- Browse Jobs (integrated with a public jobs API)
+- Search by Job Title
+- Filter by Location
+- Job Details Page
+- Save / Unsave Jobs (Bookmarking)
+- Apply for Jobs (Application form flow)
+- Saved Jobs Page
+- 404 – Not Found Page
+- Professional and responsive UI
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🛠️ Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- React (Create React App)
+- React Router v6
+- CSS (Custom Styling)
+- Public Jobs API (for job listings)
+- Login API (for authentication demo)
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🔐 Demo Login Credentials
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Username: rahul
+Password: rahul@2021
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📦 Setup Instructions
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Clone the repository and run the project locally:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+git clone https://github.com/VenkataRamu9/HireWave-_-JobBoard.git
+cd HireWave-_-JobBoard
+npm install
+npm start
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The app will run at:
+http://localhost:3000
 
-## Learn More
+🌐 Live Demo
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Deployed URL:
+👉 https://hirewavejobboard.netlify.app/
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+📌 Project Scope
 
-### Code Splitting
+This project focuses on the candidate-side Job Board experience as per the assignment scope:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Job discovery
 
-### Analyzing the Bundle Size
+Job application flow
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Saving jobs
 
-### Making a Progressive Web App
+UI/UX and routing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Backend services such as job posting, employer dashboards, and database integration are considered future enhancements and are not part of the current scope.
 
-### Advanced Configuration
+🧠 Learning Outcomes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Hands-on experience with React routing and protected routes
 
-### Deployment
+API integration and async data handling
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Component-based UI design
 
-### `npm run build` fails to minify
+State management for filters, search, and saved jobs
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Professional UI structuring for real-world applications
+
+🙌 Acknowledgements
+
+Built as part of a Job Board assignment.
+Job data powered by a public jobs API.
+
+Made with ❤️ using React
