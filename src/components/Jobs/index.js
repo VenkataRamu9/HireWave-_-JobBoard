@@ -17,8 +17,23 @@ const Jobs = () => {
   }
 
   useEffect(() => {
-    getJobs()
-  }, [])
+  const getJobs = async () => {
+    setApiStatus(API_STATUS.loading)
+    const url = 'https://remotive.com/api/remote-jobs'
+    const response = await fetch(url)
+
+    if (response.ok) {
+      const data = await response.json()
+      setJobs(data.jobs)
+      setApiStatus(API_STATUS.success)
+    } else {
+      setApiStatus(API_STATUS.failure)
+    }
+  }
+
+  getJobs()
+}, [])
+
 
   const getJobs = async () => {
     setApiStatus(API_STATUS.loading)
