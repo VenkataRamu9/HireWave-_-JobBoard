@@ -44,10 +44,19 @@ const Jobs = () => {
         <p style={{textAlign: 'center', marginTop: '40px'}}>Loading jobs...</p>
       )
     }
+
     if (apiStatus === 'FAILURE') {
       return (
         <p style={{textAlign: 'center', marginTop: '40px'}}>
           Failed to load jobs.
+        </p>
+      )
+    }
+
+    if (filteredJobs.length === 0) {
+      return (
+        <p style={{textAlign: 'center', marginTop: '40px', color: '#64748b'}}>
+          No jobs found. Try a different search.
         </p>
       )
     }

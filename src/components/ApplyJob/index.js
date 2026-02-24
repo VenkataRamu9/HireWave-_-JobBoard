@@ -1,46 +1,65 @@
-import {useParams} from 'react-router-dom'
+import {useState} from 'react'
 import Header from '../Header'
 import './index.css'
 
 const ApplyJob = () => {
-  const {id} = useParams()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
 
-  const onSubmitApplication = event => {
-    event.preventDefault()
+  const onSubmitForm = e => {
+    e.preventDefault()
+
     alert('Application submitted successfully!')
+
+    // ✅ Clear form after successful submit
+    setName('')
+    setEmail('')
+    setMessage('')
   }
 
   return (
     <>
-      <Header />
-      <div className="apply-container">
-        <div className="apply-card">
-          <h1 className="apply-title">Apply for Job</h1>
-          <p className="apply-job-id">Job ID: {id}</p>
+  <Header />
+  <div className="apply-job-container">
+    <div className="apply-job-form-card">
+      <h1 className="apply-job-title">Apply for Job</h1>
 
-          <form onSubmit={onSubmitApplication}>
-            <div className="apply-field">
-              <label htmlFor="name">Full Name</label>
-              <input id="name" type="text" required />
-            </div>
+      <form className="apply-job-form" onSubmit={onSubmitForm}>
+        <label htmlFor="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          value={name}
+          onChange={e => setName(e.target.value)}
+          required
+        />
 
-            <div className="apply-field">
-              <label htmlFor="email">Email</label>
-              <input id="email" type="email" required />
-            </div>
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+        />
 
-            <div className="apply-field">
-              <label htmlFor="resume">Why should we hire you?</label>
-              <textarea id="resume" rows="5" required />
-            </div>
+        <label htmlFor="message">Why should we hire you?</label>
+        <textarea
+          id="message"
+          rows="4"
+          value={message}
+          onChange={e => setMessage(e.target.value)}
+          required
+        />
 
-            <button type="submit" className="apply-btn">
-              Submit Application
-            </button>
-          </form>
-        </div>
-      </div>
-    </>
+        <button type="submit" className="apply-job-submit-btn">
+          Apply
+        </button>
+      </form>
+    </div>
+  </div>
+</>
   )
 }
 

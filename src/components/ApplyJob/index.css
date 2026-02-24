@@ -1,47 +1,77 @@
-.apply-container {
-  min-height: calc(100vh - 80px);
+.apply-job-container {
+  min-height: calc(100vh - 70px);
+  padding: 40px 16px;
+  background: #f5f7fb;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 40px 20px;
 }
 
-.apply-card {
-  background: #ffffff;
-  padding: 28px 32px 32px;
-  border-radius: 16px;
+.apply-job-form-card {
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  padding: 28px 24px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-.apply-title {
-  font-size: 26px;
-  font-weight: 800;
-  margin-bottom: 6px;
+.apply-job-title {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
   color: #0f172a;
 }
 
-.apply-job-id {
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 20px;
-}
-
-.apply-field {
-  margin-bottom: 16px;
+.apply-job-form {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 14px;
 }
 
-.apply-field label {
-  font-size: 13px;
+.apply-job-form label {
+  font-size: 14px;
   font-weight: 600;
-  color: #475569;
+  color: #334155;
 }
 
-.apply-btn {
+.apply-job-form input,
+.apply-job-form textarea {
   width: 100%;
-  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.apply-job-form input:focus,
+.apply-job-form textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.apply-job-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.apply-job-submit-btn {
+  margin-top: 10px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-end;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apply-job-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.35);
 }
